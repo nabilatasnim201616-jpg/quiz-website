@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>JALAL QUIZ BATTLE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:14px 14px 105px;background:radial-gradient(circle at top,#293875,#111831 58%,#080b19);color:#fff;font-family:Arial,"Noto Sans Bengali",sans-serif}.wrap{max-width:760px;margin:auto}.banner,.panel{border-radius:17px;background:#151f40;border:1px solid #6578c5;box-shadow:0 8px 25px #0005;margin-bottom:14px;padding:15px}.banner{text-align:center;border:2px solid #d9b75f;background:linear-gradient(120deg,#18285d,#39245f)}h1{margin:0;color:#ffe08a;font-size:clamp(25px,6vw,38px)}.sub,.small{color:#cbd8ff;font-size:13px;margin-top:6px}h2{font-size:19px;color:#ffe08a;margin:0 0 12px}.teams,.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team{background:#202e59;border:1px solid #6b80ce;border-radius:12px;text-align:center;padding:10px}.team-a{background:linear-gradient(145deg,#651b2b,#321522);border:2px solid #ff5368}.team-b{background:linear-gradient(145deg,#145b3c,#102d29);border:2px solid #38e58c}.team-a .score{color:#ff6478}.team-b .score{color:#54f0a0}.team-a strong{color:#ff9aa8}.team-b strong{color:#8dffc0}.team strong{font-size:18px}.score{font-size:32px;color:#ffe08a;font-weight:bold}.players{font-size:13px;color:#d7e1ff;margin-top:5px}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}button,.filelabel{border:0;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:bold;color:#fff;background:#3157bd;cursor:pointer}.gold{background:#a87513;color:#fff4ce}.green{background:#087d49}.red{background:#a51e35}.muted{background:#46516e}.selected{outline:2px solid #ffe08a}.question{text-align:center;font-size:23px;line-height:1.5;font-weight:bold;margin:10px 0 16px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{min-height:58px;border:2px solid #8198ff;background:linear-gradient(135deg,#263e8b,#1d2860);font-size:18px}.opt.correct{background:#087d49;border-color:#5dffad;animation:pulse .55s 2}.opt.wrong{background:#a51e35;border-color:#ff8293;animation:pulse .55s 2}@keyframes pulse{50%{filter:brightness(1.6);transform:scale(1.02)}}.timerbox{text-align:center;margin:16px 0}.timer{font-size:50px;font-weight:bold;color:#ffe08a}.timer.ended{color:#ff5268;animation:pulse .6s infinite}.status{text-align:center;color:#ffe08a;min-height:24px;margin-top:9px}input,textarea,select{width:100%;padding:10px;margin:5px 0 10px;border-radius:8px;border:1px solid #6578b8;background:#0d1530;color:#fff;font-size:16px}label{font-size:14px;color:#dbe4ff}.filelabel{display:inline-block}.hidden{display:none}.fixed-scoreboard{position:fixed;z-index:99;left:50%;bottom:7px;transform:translateX(-50%);width:min(760px,calc(100% - 14px));display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:#080d20ed;border:1px solid #7185d0;border-radius:14px;box-shadow:0 4px 22px #000b;backdrop-filter:blur(8px)}.fixed-team{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;border-radius:9px;font-weight:bold;min-width:0}.fixed-team span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.fixed-team span:last-child{font-size:24px;font-weight:900}.fixed-a{background:#651b2b;border:1px solid #ff5368;color:#ff9aa8}.fixed-b{background:#145b3c;border:1px solid #38e58c;color:#8dffc0}@media(max-width:480px){.opts{grid-template-columns:1fr}.question{font-size:20px}}
+
+/* TikTok Guest Call: portrait live-show layout */
+@media (max-width:600px){
+  html,body{min-height:100%;background:#080d20}
+  body{padding:7px 7px 86px}
+  .wrap{width:100%;max-width:100%}
+  .banner{padding:10px 8px;margin-bottom:8px;border-radius:13px}
+  h1{font-size:clamp(23px,7vw,32px);letter-spacing:.3px}
+  .sub{font-size:11px;margin-top:3px}
+  .panel{padding:11px;margin-bottom:8px;border-radius:13px}
+  .panel:first-of-type h2{font-size:15px;margin-bottom:7px}
+  .teams{gap:7px}
+  .team{padding:7px 4px;border-radius:10px}
+  .team strong{font-size:15px}
+  .score{font-size:26px}
+  .players{display:none}
+  .actions{gap:6px;margin-top:8px}
+  button,.filelabel{padding:10px 9px;font-size:13px;border-radius:9px}
+  #pickA,#pickB{flex:1;min-width:0;font-size:12px;padding:10px 5px}
+  #teamStatus{font-size:12px;min-height:18px;margin-top:5px}
+  .small{font-size:12px}
+  .question{font-size:clamp(25px,7.5vw,34px);line-height:1.35;margin:13px 2px 16px;font-weight:900}
+  .opts{grid-template-columns:1fr 1fr;gap:9px}
+  .opt{min-height:clamp(76px,13vh,112px);padding:10px 7px;font-size:clamp(18px,5.2vw,24px);line-height:1.3;border-width:2px;border-radius:13px;white-space:normal}
+  .timerbox{margin:12px 0 8px}
+  .timerbox .small{font-size:12px}
+  .timer{font-size:clamp(42px,12vw,58px);line-height:1.1}
+  .timerbox .actions button{padding:8px 10px;font-size:12px}
+  .status{font-size:14px;min-height:22px;margin-top:7px}
+  .fixed-scoreboard{bottom:5px;width:calc(100% - 10px);gap:6px;padding:6px;border-radius:12px}
+  .fixed-team{padding:8px 9px;gap:5px}
+  .fixed-team span:first-child{font-size:12px}
+  .fixed-team span:last-child{font-size:25px}
+}
+@media (max-width:360px){
+  .opt{font-size:17px;min-height:72px}
+  #pickA,#pickB{font-size:11px}
+}
+
+</style></head>
+<body><div class="wrap">
+<div class="banner"><h1>JALAL QUIZ BATTLE</h1><div class="sub">QUIZ COMPETITION • প্রতি প্রশ্নে ১০ পয়েন্ট</div></div>
+<div class="panel"><h2>দলের স্কোর</h2><div class="teams">
+<div class="team team-a" id="boxA"><strong id="nameA">লাল টিম</strong><div class="score" id="scoreA">0</div><div class="players" id="playersA">জালাল • সুমন • জাহিদ • পারভেজ</div></div>
+<div class="team team-b" id="boxB"><strong id="nameB">সবুজ টিম</strong><div class="score" id="scoreB">0</div><div class="players" id="playersB">তামিম • মুরাদ • আকির • লাভ এক্সপ্রেস</div></div></div>
+<div class="actions"><button id="pickA" onclick="pickTeam(0)">লাল টিম উত্তর দেবে</button><button id="pickB" onclick="pickTeam(1)">সবুজ টিম উত্তর দেবে</button></div><div class="status" id="teamStatus">নির্বাচিত দল: লাল টিম</div></div>
+<div class="panel"><div class="small" id="qCount">প্রশ্ন ১ / ৩</div><div class="question" id="question"></div><div class="opts" id="options"></div>
+<div class="timerbox"><div class="small">৩০ সেকেন্ড কাউন্টডাউন • প্রতি সেকেন্ডে টিক সাউন্ড</div><div class="timer" id="timer">৩০</div><div class="actions"><button class="gold" onclick="startTimer()">▶ শুরু</button><button class="muted" onclick="stopTimer()">থামান</button><button class="muted" onclick="resetTimer()">আবার ৩০</button></div></div>
+<div class="actions"><button class="green" onclick="revealAnswer()">সঠিক উত্তর দেখাও</button><button onclick="nextQuestion()">পরের প্রশ্ন →</button></div><div class="status" id="status"></div></div>
+<div class="panel"><h2>নতুন প্রশ্ন যোগ করুন</h2><label>প্রশ্ন</label><textarea id="newQ" rows="2"></textarea><div class="grid2"><div><label>উত্তর A</label><input id="a"></div><div><label>উত্তর B</label><input id="b"></div><div><label>উত্তর C</label><input id="c"></div><div><label>উত্তর D</label><input id="d"></div></div><label>সঠিক উত্তর</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><button class="green" onclick="addQuestion()">+ প্রশ্ন যোগ করুন</button></div>
+<div class="panel"><h2>প্রথম থেকে শুরু</h2><div class="small">প্রশ্ন ও দলের নাম থাকবে; দুই দলের স্কোর ০ হবে।</div><div class="actions"><button class="gold" onclick="startOver()">▶ প্রথম থেকে শুরু (স্কোর ০)</button><button onclick="backup()">ব্যাকআপ ডাউনলোড</button><label class="filelabel">ব্যাকআপ ফিরিয়ে আনুন<input type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"></label></div><div class="status" id="saveStatus"></div></div>
+</div>
+<div class="fixed-scoreboard" aria-label="স্থায়ী স্কোর বোর্ড"><div class="fixed-team fixed-a"><span id="fixedNameA">লাল টিম</span><span id="fixedScoreA">0</span></div><div class="fixed-team fixed-b"><span id="fixedNameB">সবুজ টিম</span><span id="fixedScoreB">0</span></div></div>
+<script>
+const initial={
+teams:[{name:"লাল টিম",players:["জালাল","সুমন","জাহিদ","পারভেজ"],score:0},{name:"সবুজ টিম",players:["তামিম","মুরাদ","আকির","লাভ এক্সপ্রেস"],score:0}],
+questions:[
+{q:"বাংলাদেশের রাজধানীর নাম",opts:["সিলেট","ঢাকা","চট্টগ্রাম","খুলনা"],correct:1},
+{q:"বাংলাদেশের জাতীয় ফুল কোনটি?",opts:["গোলাপ","শাপলা","জুই","বেলি"],correct:1},
+{q:"পৃথিবীর সবচেয়ে বড় মহাসাগর কোনটি?",opts:["ভারত মহাসাগর","আটলান্টিক মহাসাগর","প্রশান্ত মহাসাগর","উত্তর মহাসাগর"],correct:2},
+{q:"বাংলাদেশের স্বাধীনতা দিবস কবে?",opts:["২১ ফেব্রুয়ারি","২৬ মার্চ","১৬ ডিসেম্বর","১৪ এপ্রিল"],correct:1},
+{q:"বাংলাদেশের বিজয় দিবস কবে?",opts:["২৬ মার্চ","২১ ফেব্রুয়ারি","১৬ ডিসেম্বর","১ মে"],correct:2},
+{q:"বাংলাদেশের জাতীয় মাছ কোনটি?",opts:["রুই","কাতলা","ইলিশ","পাঙ্গাস"],correct:2},
+{q:"বাংলাদেশের জাতীয় পাখি কোনটি?",opts:["দোয়েল","ময়না","শালিক","কাক"],correct:0},
+{q:"বাংলাদেশের জাতীয় ফল কোনটি?",opts:["আম","কাঁঠাল","লিচু","জাম"],correct:1},
+{q:"বাংলাদেশের জাতীয় পশু কোনটি?",opts:["হাতি","হরিণ","রয়েল বেঙ্গল টাইগার","সিংহ"],correct:2},
+{q:"বাংলাদেশের জাতীয় খেলা কোনটি?",opts:["ক্রিকেট","ফুটবল","কাবাডি","হকি"],correct:2},
+{q:"বাংলাদেশের জাতীয় কবি কে?",opts:["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল ইসলাম","জসীমউদ্দীন","সুকান্ত ভট্টাচার্য"],correct:1},
+{q:"বাংলাদেশের জাতীয় সংগীতের রচয়িতা কে?",opts:["কাজী নজরুল ইসলাম","জসীমউদ্দীন","রবীন্দ্রনাথ ঠাকুর","দ্বিজেন্দ্রলাল রায়"],correct:2},
+{q:"বাংলাদেশের রাজধানী কোনটি?",opts:["চট্টগ্রাম","রাজশাহী","ঢাকা","খুলনা"],correct:2},
+{q:"বাংলাদেশের মুদ্রার নাম কী?",opts:["রুপি","টাকা","রিয়াল","দিনার"],correct:1},
+{q:"বাংলাদেশের সবচেয়ে বড় ম্যানগ্রোভ বন কোনটি?",opts:["লাউয়াছড়া","সুন্দরবন","ভাওয়াল বন","মধুপুর বন"],correct:1},
+{q:"কক্সবাজার কীসের জন্য বিখ্যাত?",opts:["চা-বাগান","দীর্ঘ সমুদ্রসৈকত","পাহাড়ি ঝরনা","প্রাচীন দুর্গ"],correct:1},
+{q:"বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায় অবস্থিত?",opts:["সাভার","মিরপুর","কুমিল্লা","সিলেট"],correct:0},
+{q:"ভাষা শহীদ দিবস কবে পালিত হয়?",opts:["২৬ মার্চ","১৬ ডিসেম্বর","২১ ফেব্রুয়ারি","১ বৈশাখ"],correct:2},
+{q:"বাংলাদেশের প্রথম প্রধানমন্ত্রী কে ছিলেন?",opts:["শেখ মুজিবুর রহমান","তাজউদ্দীন আহমদ","সৈয়দ নজরুল ইসলাম","এ এইচ এম কামারুজ্জামান"],correct:1},
+{q:"বাংলাদেশের প্রথম কৃত্রিম উপগ্রহের নাম কী?",opts:["বঙ্গবন্ধু-১","বাংলা-১","বিজয়-১","পদ্মা-১"],correct:0},
+{q:"বঙ্গবন্ধু-১ স্যাটেলাইট কোন সালে উৎক্ষেপণ করা হয়?",opts:["২০১৫","২০১৬","২০১৮","২০২০"],correct:2},
+{q:"বাংলাদেশের বৃহত্তম দ্বীপ কোনটি?",opts:["সেন্ট মার্টিন","সন্দ্বীপ","ভোলা","মহেশখালী"],correct:2},
+{q:"বাংলাদেশের প্রধান সমুদ্রবন্দর কোনটি?",opts:["মোংলা","পায়রা","চট্টগ্রাম","টেকনাফ"],correct:2},
+{q:"জাতীয় সংসদ ভবনের স্থপতি কে?",opts:["এফ আর খান","লুই আই কান","মাজহারুল ইসলাম","পল রুডলফ"],correct:1},
+{q:"বাংলাদেশের মুক্তিযুদ্ধ কোন সালে সংঘটিত হয়?",opts:["১৯৫২","১৯৬৯","১৯৭১","১৯৭৫"],correct:2},
+{q:"বাংলাদেশ জাতিসংঘের সদস্যপদ লাভ করে কোন সালে?",opts:["১৯৭১","১৯৭২","১৯৭৪","১৯৮০"],correct:2},
+{q:"বাংলাদেশের জাতীয় মসজিদের নাম কী?",opts:["বায়তুল মোকাররম","ষাট গম্বুজ মসজিদ","আতিয়া মসজিদ","কুসুম্বা মসজিদ"],correct:0},
+{q:"বাংলাদেশের চায়ের রাজধানী বলা হয় কোন জায়গাকে?",opts:["রাঙামাটি","শ্রীমঙ্গল","কক্সবাজার","বান্দরবান"],correct:1},
+{q:"পদ্মা সেতু যান চলাচলের জন্য উদ্বোধন করা হয় কোন সালে?",opts:["২০২০","২০২১","২০২২","২০২৩"],correct:2},
+{q:"বাংলাদেশের জাতীয় ফুল কোনটি?",opts:["গোলাপ","শাপলা","জুঁই","বেলি"],correct:1},
+{q:"বাংলাদেশের জাতীয় পতাকার লাল বৃত্ত কীসের প্রতীক হিসেবে ব্যাখ্যা করা হয়?",opts:["উদীয়মান সূর্য ও আত্মত্যাগ","সমুদ্র","পাহাড়","ধানক্ষেত"],correct:0},
+{q:"বাংলাদেশের সংবিধান কার্যকর হয় কবে?",opts:["২৬ মার্চ ১৯৭১","১৬ ডিসেম্বর ১৯৭২","৪ নভেম্বর ১৯৭২","২১ ফেব্রুয়ারি ১৯৭২"],correct:1},
+{q:"বাংলাদেশের সবচেয়ে বড় পার্বত্য জেলা কোনটি?",opts:["খাগড়াছড়ি","বান্দরবান","রাঙামাটি","কক্সবাজার"],correct:2}
+],current:0,selected:0,scored:[],answered:[]};
+function normalize(x){if(x.teams){return {teams:x.teams,questions:x.questions||initial.questions,current:Math.min(x.current||0,(x.questions||initial.questions).length-1),selected:x.selected||0,scored:Array.isArray(x.scored)?x.scored:(x.scored?[x.current||0]:[]),answered:Array.isArray(x.answered)?x.answered:(Array.isArray(x.scored)?x.scored:[])}}return x}
+let data;try{data=normalize(JSON.parse(localStorage.getItem("jalalQuizBattleData"))||initial)}catch(e){data=initial}
+(function addBundledQuestionsIfMissing(){const known=new Set(data.questions.map(q=>q.q));initial.questions.forEach(q=>{if(!known.has(q.q))data.questions.push(q)});})();
+let countdown=30,interval=null;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("jalalQuizBattleData",JSON.stringify(data));$("saveStatus").textContent="তথ্য সংরক্ষণ হয়েছে ✓"}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+let t=data.teams,q=data.questions[data.current];$("nameA").textContent=t[0].name;$("nameB").textContent=t[1].name;$("scoreA").textContent=t[0].score;$("scoreB").textContent=t[1].score;$("playersA").textContent=t[0].players.join(" • ");$("playersB").textContent=t[1].players.join(" • ");$("fixedNameA").textContent=t[0].name;$("fixedNameB").textContent=t[1].name;$("fixedScoreA").textContent=t[0].score;$("fixedScoreB").textContent=t[1].score;
+$("boxA").classList.toggle("selected",data.selected===0);$("boxB").classList.toggle("selected",data.selected===1);$("teamStatus").textContent="নির্বাচিত দল: "+t[data.selected].name;
+if(!q){$("question").textContent="প্রশ্ন নেই";$("options").innerHTML="";return}
+$("qCount").textContent=`প্রশ্ন ${data.current+1} / ${data.questions.length}`;$("question").textContent=q.q;
+$("options").innerHTML=q.opts.map((v,i)=>`<button class="opt" id="o${i}" onclick="answer(${i})">${"ABCD"[i]}. ${escapeHtml(v)}</button>`).join("");
+$("status").textContent="";if(data.answered.includes(data.current)||data.scored.includes(data.current))revealAnswer(false);persist();
+}
+function pickTeam(n){data.selected=n;render()}
+function answer(i){
+ let q=data.questions[data.current];
+ if(!q||data.answered.includes(data.current))return;
+ stopTimer();
+ data.answered.push(data.current);
+ q.opts.forEach((v,n)=>{const el=$("o"+n);if(el)el.disabled=true;});
+ if(i===q.correct){
+   data.teams[data.selected].score+=10;
+   if(!data.scored.includes(data.current))data.scored.push(data.current);
+   $("o"+i).classList.add("correct");
+   $("status").textContent="সঠিক উত্তর! "+data.teams[data.selected].name+" +১০ পয়েন্ট";
+   beep(980,.22,.18);
+   renderScores();
+ }else{
+   $("o"+i).classList.add("wrong");
+   $("o"+q.correct).classList.add("correct");
+   $("status").textContent="ভুল উত্তর! সঠিক উত্তর: "+q.opts[q.correct];
+   beep(220,.28,.18);
+ }
+ persist();
+}
+function renderScores(){$("scoreA").textContent=data.teams[0].score;$("scoreB").textContent=data.teams[1].score;$("fixedNameA").textContent=data.teams[0].name;$("fixedNameB").textContent=data.teams[1].name;$("fixedScoreA").textContent=data.teams[0].score;$("fixedScoreB").textContent=data.teams[1].score}
+function revealAnswer(message=true){
+ stopTimer();
+ let q=data.questions[data.current];if(!q)return;
+ q.opts.forEach((v,i)=>{let el=$("o"+i);if(el){el.disabled=true;el.classList.toggle("correct",i===q.correct)}});
+ if(message)$("status").textContent="সঠিক উত্তর: "+q.opts[q.correct];
+}
+function nextQuestion(){
+ stopTimer();
+ if(data.current<data.questions.length-1){
+   data.current++;
+   render();
+   resetTimer();
+   $("status").textContent="নতুন প্রশ্ন শুরু! কাউন্টডাউন চলছে...";
+   startTimer();
+ }else{$("status").textContent="এটাই শেষ প্রশ্ন"}
+}
+function addQuestion(){let q=$("newQ").value.trim(),opts=["a","b","c","d"].map(x=>$(x).value.trim());if(!q||opts.some(x=>!x)){alert("প্রশ্ন ও চারটি উত্তর লিখুন");return}data.questions.push({q,opts,correct:+$("correct").value});data.current=data.questions.length-1;data.answered=data.answered||[];["newQ","a","b","c","d"].forEach(x=>$(x).value="");data.scored=data.scored||[];persist();render();resetTimer()}
+let audioCtx=null;
+function beep(freq=780,duration=.09,volume=.12){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="square";osc.frequency.value=freq;osc.connect(gain);gain.connect(audioCtx.destination);gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}}
+function startTimer(){if(interval)return;$("timer").classList.remove("ended");beep(780,.07,.10);interval=setInterval(()=>{countdown--;$("timer").textContent=countdown;if(countdown>0){beep(countdown<=5?1050:780,.075,countdown<=5?.16:.10)}if(countdown<=0){stopTimer();$("timer").classList.add("ended");$("status").textContent="সময় শেষ!";beep(1100,.75,.22)}},1000)}
+function stopTimer(){if(interval){clearInterval(interval);interval=null}}
+function resetTimer(){stopTimer();countdown=30;$("timer").textContent="৩০";$("timer").classList.remove("ended")}
+function startOver(){if(!confirm("প্রথম প্রশ্ন থেকে শুরু করবেন? দুই দলের স্কোর ০ হবে। সব প্রশ্ন ও দলের নাম থাকবে।"))return;stopTimer();data.current=0;data.teams.forEach(t=>t.score=0);data.scored=[];data.answered=[];resetTimer();render()}
+function backup(){let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=url;a.download="jalal-quiz-battle-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=normalize(JSON.parse(r.result));if(!x.questions||!x.teams)throw Error();data=x;persist();render();$("saveStatus").textContent="ব্যাকআপ ফিরিয়ে আনা হয়েছে ✓"}catch(err){alert("ব্যাকআপ ফাইলটি সঠিক নয়")}};r.readAsText(f)}
+render();resetTimer();
+</script></body></html>
